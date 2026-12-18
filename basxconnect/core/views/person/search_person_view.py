@@ -3,6 +3,7 @@ from basxbread import layout as layout
 from basxbread.utils import reverse_model
 from django.http import HttpResponse
 from django.urls import reverse_lazy
+from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 from haystack.query import SearchQuerySet
 from haystack.utils import Highlighter
@@ -98,5 +99,8 @@ def _display_results(query_set, highlight, onclick):
 
 
 class CustomHighlighter(Highlighter):
+    def highlight(self, text_block):
+        return super().highlight(escape(text_block))
+
     def find_window(self, highlight_locations):
         return (0, self.max_length)
