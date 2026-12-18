@@ -27,7 +27,7 @@ setup(
     license="New BSD License",
     install_requires=[
         "basx-bread",
-        "django-formtools == 2.3",
+        "django-formtools >= 2.5.1",  # the first release without pkg_resources
         "djangorestframework",
         "chardet",
         "tablib",

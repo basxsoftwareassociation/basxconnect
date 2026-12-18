@@ -64,7 +64,7 @@ def country(raw_person):
         return custom_reader(raw_person)
 
     if not raw_person["merge_fields"]["ADDRESS"]:
-        return getattr(settings, "MAILCHIMP_DEFAULT_COUNTRY", "CH")
+        return getattr(settings, "MAILCHIMP_DEFAULT_COUNTRY", "")
 
     return raw_person["merge_fields"]["ADDRESS"]["country"]
 

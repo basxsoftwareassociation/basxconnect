@@ -318,9 +318,7 @@ class AddPersonWizard(PermissionRequiredMixin, BaseView, NamedUrlSessionWizardVi
                 ),
                 gutter=False,
             ),
-            hg.SCRIPT(
-                hg.mark_safe(
-                    r"""
+            hg.SCRIPT(hg.mark_safe(r"""
                     addressTextarea = document.getElementById("id_address");
                     submitBtn = document.querySelector(".bx--content [type=\"submit\"]");
                     var addressFocused = false;
@@ -336,9 +334,7 @@ class AddPersonWizard(PermissionRequiredMixin, BaseView, NamedUrlSessionWizardVi
                         if (e.code === "Enter" && !addressFocused)
                             submitBtn.click();
                     });
-                    """
-                )
-            ),
+                    """)),
         )
 
     def get_form_kwargs(self, step):

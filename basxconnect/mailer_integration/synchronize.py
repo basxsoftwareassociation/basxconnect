@@ -98,9 +98,7 @@ def _get_or_create_tag(tag: str) -> models.Term:
 
 
 def is_valid_new_person(person: MailerPerson):
-    return django_countries.Countries().countries.get(
-        person.country
-    ) and person.status in ["subscribed"]
+    return person.status in ["subscribed"]
 
 
 def _save_sync_person(
@@ -148,7 +146,8 @@ def _save_person(datasource_tag: models.Term, mailer_person: MailerPerson):
     email = models.Email.objects.create(email=mailer_person.email, person=person)
     person.primary_email_address = email
     person.save()
-    _save_postal_address(person, mailer_person)
+    if mailer_person.country:
+        _save_postal_address(person, mailer_person)
     return person
 
 

@@ -272,9 +272,7 @@ def postals():
                 ),
             ),
         ),
-        hg.SCRIPT(
-            mark_safe(
-                """
+        hg.SCRIPT(mark_safe("""
                 function hideInactivePostals() {
                     for(i of $$('.inactive_postal')) {
                         $(i)._.style({display: "none"});
@@ -289,9 +287,7 @@ def postals():
                     $$('#hideInactivePostalsButton')._.style({display: "block"})
                     $$('#showInactivePostalsButton')._.style({display: "none"})
                 }
-                """
-            )
-        ),
+                """)),
     )
 
 

@@ -463,9 +463,7 @@ class PersonBrowseView(BrowseView):
                 ),
                 method="GET",
             ),
-            hg.SCRIPT(
-                mark_safe(
-                    """
+            hg.SCRIPT(mark_safe("""
                     function updateCheckboxGroupItems(group) {
                         var items = $$('input[type=checkbox]', group);
                         var value = items[0].getAttribute('aria-checked');
@@ -484,10 +482,7 @@ class PersonBrowseView(BrowseView):
                         $('#%s').innerHTML = count;
                         $('#%s').closest('div[role=button]').style.display = count === 0 ? "none" : "flex";
                     }
-                    """
-                    % (self.checkboxcounterid, self.checkboxcounterid)
-                )
-            ),
+                    """ % (self.checkboxcounterid, self.checkboxcounterid))),
             style="background-color: #fff",
             onclick="updateCheckboxCounter(this)",
         )
